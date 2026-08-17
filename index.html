@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071d35">
+  <title>من الفكرة لصورة تقدر تستخدمها | Smarter With AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy:#071d35; --navy-2:#0d2d4d; --green:#00a86b; --green-dark:#087a56;
+      --mint:#dff8ee; --cream:#fbfaf5; --paper:#fffefa; --ink:#102335;
+      --muted:#546878; --gold:#f4b942; --line:#dce7e2;
+      --shadow:0 24px 65px rgba(7,29,53,.13);
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      margin:0; color:var(--ink); font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;
+      line-height:1.95; background:radial-gradient(circle at 8% 0%,#0a987121,transparent 28rem),linear-gradient(145deg,#e9f0ed,#f4f1e8 48%,#e7efeb);
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+    button,a { font:inherit; }
+    a { color:inherit; }
+    .progress { position:fixed; inset:0 0 auto; z-index:50; height:5px; background:rgba(7,29,53,.08); }
+    .progress span { display:block; width:0; height:100%; background:linear-gradient(90deg,var(--green),var(--gold)); }
+    .tools { position:fixed; left:18px; bottom:18px; z-index:40; display:flex; gap:8px; }
+    .tool { width:46px; height:46px; border:0; border-radius:50%; display:grid; place-items:center; cursor:pointer; color:#fff; background:var(--navy); box-shadow:0 10px 30px rgba(7,29,53,.22); }
+    .tool:hover { transform:translateY(-2px); background:var(--green-dark); }
+    .book { width:min(1080px,calc(100% - 40px)); margin:0 auto; padding:34px 0 72px; }
+    .page { position:relative; min-height:760px; margin:0 0 30px; padding:68px 72px 86px; overflow:visible; isolation:isolate; background:var(--paper); border:2px solid var(--navy); border-radius:8px; box-shadow:var(--shadow); }
+    .page::before,.page::after { content:""; position:absolute; width:70px; height:70px; z-index:-1; pointer-events:none; }
+    .page::before { inset:16px 16px auto auto; border-top:7px solid var(--green); border-right:7px solid var(--green); }
+    .page::after { inset:auto auto 16px 16px; border-bottom:7px solid var(--green); border-left:7px solid var(--green); }
+    .page-no { position:absolute; left:34px; bottom:24px; font:700 11px Alexandria,sans-serif; color:var(--muted); direction:ltr; }
+    .brand-mini { position:absolute; right:34px; bottom:24px; font:700 10px Alexandria,sans-serif; color:var(--navy); letter-spacing:.06em; }
+    .cover { min-height:820px; display:flex; flex-direction:column; justify-content:center; color:#fff; background:radial-gradient(circle at 18% 18%,rgba(0,168,107,.28),transparent 30%),radial-gradient(circle at 82% 75%,rgba(244,185,66,.16),transparent 28%),linear-gradient(145deg,#06182d,#0b2b4a 65%,#073e3c); }
+    .cover .page-no,.cover .brand-mini { color:#d9f4eb; }
+    .logo { width:96px; height:96px; margin-bottom:38px; border:2px solid rgba(255,255,255,.24); border-radius:28px; display:grid; place-items:center; background:rgba(255,255,255,.07); }
+    .logo b { font-size:28px; color:#fff; } .logo i { font-style:normal; color:var(--green); }
+    .eyebrow { display:inline-flex; align-items:center; width:max-content; max-width:100%; margin-bottom:20px; padding:8px 14px; border-radius:999px; background:var(--mint); color:var(--green-dark); font:700 13px/1.55 Alexandria,sans-serif; }
+    .cover .eyebrow { background:rgba(223,248,238,.12); color:#bff7df; border:1px solid rgba(223,248,238,.18); }
+    h1,h2,h3,p { margin-top:0; }
+    h1 { max-width:780px; margin-bottom:22px; font:800 clamp(43px,6.5vw,66px)/1.36 Alexandria,sans-serif; letter-spacing:-1.5px; }
+    h1 span { color:#75e6b8; }
+    h2 { margin-bottom:22px; color:var(--navy); font:700 clamp(28px,4.6vw,44px)/1.45 Alexandria,sans-serif; letter-spacing:-.6px; }
+    h3 { margin-bottom:9px; color:var(--navy); font:700 20px/1.55 Alexandria,sans-serif; }
+    .cover-lead { max-width:700px; margin-bottom:34px; color:#e9f2f4; font-size:19px; line-height:1.95; }
+    .meta { display:flex; gap:12px; flex-wrap:wrap; }
+    .meta span { padding:9px 15px; border:1px solid rgba(255,255,255,.19); border-radius:12px; color:#dfecef; background:rgba(255,255,255,.06); font-size:13px; font-weight:700; }
+    .lead { max-width:900px; color:#294653; font-size:19px; line-height:2; }
+    .story p { margin-bottom:19px; color:#294653; font-size:18px; line-height:2.05; }
+    mark { padding:0 .12em; color:var(--navy); background:linear-gradient(transparent 20%,#c9f4e4 20% 90%,transparent 90%); font-weight:700; }
+    .quote { margin:28px 0; padding:23px 25px; border-radius:18px; background:var(--navy); color:#fff; font-size:19px; font-weight:700; line-height:1.95; }
+    .quote em { display:block; margin-bottom:5px; color:#8ee9c5; font:700 13px/1.6 Alexandria,sans-serif; font-style:normal; }
+    .soft { padding:22px 24px; border:1px solid #bcebd8; border-radius:18px; background:var(--mint); font-size:17px; line-height:1.95; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:26px; }
+    .grid.three { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .card { padding:20px; border:1px solid var(--line); border-radius:17px; background:#fff; box-shadow:0 8px 25px rgba(7,29,53,.055); }
+    .card .num { width:38px; height:38px; margin-bottom:13px; border-radius:12px; display:grid; place-items:center; background:var(--navy); color:#fff; font-weight:700; }
+    .card p { margin:0; color:var(--muted); font-size:15px; line-height:1.85; }
+    .contents { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:26px; }
+    .contents a { min-height:62px; padding:14px 16px; border:1px solid var(--line); border-radius:14px; background:#fff; color:var(--navy); text-decoration:none; font-size:15px; font-weight:700; line-height:1.65; }
+    .contents a:hover { border-color:var(--green); transform:translateY(-2px); }
+    .contents b { display:inline-grid; place-items:center; width:28px; height:28px; margin-left:8px; border-radius:9px; background:var(--mint); color:var(--green-dark); }
+    .steps { margin:22px 0 0; padding:0; list-style:none; counter-reset:step; }
+    .steps li { position:relative; margin-bottom:14px; padding:15px 62px 15px 18px; border-radius:14px; background:#f4f8f6; color:#294257; font-size:16.5px; line-height:1.85; }
+    .steps li::before { counter-increment:step; content:counter(step); position:absolute; right:14px; top:13px; width:34px; height:34px; border-radius:10px; display:grid; place-items:center; background:var(--green); color:#fff; font-weight:700; }
+    .compare-wrap { width:100%; overflow-x:auto; margin-top:24px; }
+    .compare { width:100%; border-collapse:separate; border-spacing:0; overflow:hidden; border:1px solid var(--line); border-radius:16px; }
+    .compare th,.compare td { padding:15px 17px; border-bottom:1px solid var(--line); text-align:right; font-size:15px; line-height:1.75; }
+    .compare th { background:var(--navy); color:#fff; } .compare tr:last-child td { border-bottom:0; }
+    .checklist { display:grid; gap:12px; margin-top:22px; }
+    .check { padding:15px 17px; border:1px solid var(--line); border-radius:14px; background:#fff; font-size:16.5px; line-height:1.85; }
+    .check::before { content:"✓"; display:inline-grid; place-items:center; width:26px; height:26px; margin-left:10px; border-radius:50%; background:var(--green); color:#fff; font-weight:700; }
+    .resource-actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:22px; }
+    .resource-link { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:11px 17px; border-radius:12px; background:var(--navy); color:#fff; text-decoration:none; font-weight:700; }
+    .resource-link.alt { background:var(--green-dark); }
+    .video-shell { overflow:hidden; margin-top:22px; border:1px solid var(--line); border-radius:22px; background:#031321; box-shadow:0 18px 45px rgba(7,29,53,.16); }
+    .video-shell iframe { display:block; width:100%; aspect-ratio:16/9; border:0; }
+    .print-media-link { display:none; padding:18px; color:#fff; text-align:center; text-decoration:none; font-weight:700; }
+    .prompt-box { margin-top:22px; padding:20px 22px; border:1px solid #bcebd8; border-radius:18px; background:#f3fbf7; }
+    .prompt-box header { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; }
+    .prompt-box strong { color:var(--green-dark); font:700 15px/1.6 Alexandria,sans-serif; }
+    .prompt-text { margin:0; color:#233f4f; font-size:16px; line-height:1.95; white-space:pre-wrap; }
+    .copy-prompt { flex:0 0 auto; padding:8px 12px; border:0; border-radius:10px; background:var(--navy); color:#fff; cursor:pointer; font-weight:700; }
+    .copy-prompt.copied { background:var(--green-dark); }
+    .book-switch { display:flex; align-items:center; justify-content:space-between; gap:18px; width:100%; margin-top:30px; padding:20px 22px; border:2px solid var(--navy); border-radius:18px; background:#fff; color:var(--navy); text-align:right; text-decoration:none; }
+    .book-switch:hover { transform:translateY(-3px); border-color:var(--green); box-shadow:0 14px 32px rgba(7,29,53,.12); }
+    .book-switch small { display:block; margin-bottom:4px; color:var(--green-dark); font-weight:700; }
+    .book-switch strong { display:block; font:700 19px/1.6 Alexandria,sans-serif; }
+    .book-switch b { display:grid; place-items:center; flex:0 0 46px; width:46px; height:46px; border-radius:50%; background:var(--navy); color:#fff; font-size:20px; }
+    .card,.soft,.quote,.prompt-box,.book-switch,.check,.video-shell,.compare-wrap { break-inside:avoid; page-break-inside:avoid; }
+    .closing { display:flex; flex-direction:column; justify-content:center; text-align:center; background:linear-gradient(160deg,#f9fffc,#eef9f4); }
+    .closing .eyebrow { align-self:center; } .closing h2,.closing .lead { margin-right:auto; margin-left:auto; }
+    .signature { width:100%; margin:38px auto 0; color:var(--green-dark); text-align:center; font:700 18px/1.7 Alexandria,sans-serif; }
+    @media (max-width:720px) {
+      .book { width:100%; padding:12px 8px 64px; }
+      .page { min-height:0; margin:0 0 16px; padding:52px 28px 76px; border-width:1.5px; border-radius:6px; }
+      .page::before,.page::after,.decor-word,.flow-arrow { display:none; }
+      .page-no { left:28px; bottom:24px; } .brand-mini { right:28px; bottom:24px; }
+      .cover { min-height:720px; padding:58px 30px 80px; }
+      .cover h1 { font-size:40px; line-height:1.42; } .cover-lead { font-size:17px; }
+      .logo { width:78px; height:78px; margin-bottom:30px; border-radius:22px; }
+      h2 { font-size:30px; line-height:1.5; } h3 { font-size:19px; }
+      .lead { font-size:17px; line-height:2; } .story p { font-size:16.5px; line-height:2; }
+      .quote { padding:20px; font-size:17px; } .soft { padding:19px 20px; font-size:16px; }
+      .grid,.grid.three,.contents { grid-template-columns:1fr; }
+      .steps li { padding:15px 58px 15px 15px; font-size:16px; }
+      .resource-actions { display:grid; } .resource-link { width:100%; }
+      .prompt-box { padding:18px; } .prompt-box header { align-items:flex-start; } .prompt-text { font-size:15.5px; }
+      .book-switch { padding:17px 18px; } .book-switch strong { font-size:17px; } .book-switch b { width:42px; height:42px; flex-basis:42px; }
+      .tools { position:relative; left:auto; bottom:auto; justify-content:center; width:max-content; margin:10px auto 0; } .tool { width:42px; height:42px; }
+    }
+    @media (max-width:430px) {
+      .page { padding:48px 22px 74px; } .page-no { left:22px; } .brand-mini { right:22px; }
+      .cover { min-height:680px; padding:54px 24px 78px; } .cover h1 { font-size:34px; }
+      h2 { font-size:27px; } .meta { gap:8px; } .meta span { padding:7px 10px; font-size:11px; } .eyebrow { font-size:12px; }
+    }
+    @media print {
+      @page { size:A4; margin:0; }
+      body { background:#fff; }
+      .book { width:100%; padding:0; }
+      .tools,.progress { display:none; }
+      .page { width:210mm; min-height:297mm; margin:0; padding:19mm 18mm 22mm; border-radius:0; box-shadow:none; break-after:page; page-break-after:always; }
+      .page:last-child { break-after:auto; page-break-after:auto; }
+      .video-shell iframe { display:none; } .video-shell .print-media-link { display:block; }
+    }
+  
+  .cover{align-items:center;text-align:center}
+  .cover .logo{margin-left:auto;margin-right:auto}
+  .cover .eyebrow{align-self:center}
+  .cover h1,.cover-lead{margin-left:auto;margin-right:auto}
+  .cover .meta{justify-content:center}
+  .clean-list{margin:20px 0;padding:0;list-style:none;display:grid;gap:10px}
+  .clean-list li{position:relative;padding:12px 42px 12px 14px;border-right:3px solid var(--green);background:#f6faf8;border-radius:10px;color:#294257}
+  .clean-list li::before{content:"";position:absolute;right:16px;top:23px;width:8px;height:8px;border-radius:50%;background:var(--green)}
+  .story h3{margin-top:24px}
+  .story a{color:var(--green-dark);font-weight:700;text-decoration-thickness:1px;text-underline-offset:3px}
+  .story strong{color:var(--navy)}
+  .chapter-heading{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+  .chapter-heading .eyebrow{margin:0}
+  .chapter-number{display:inline-flex;align-items:center;min-height:38px;padding:7px 13px;border-radius:11px;background:var(--navy);color:#fff;font:700 13px/1.55 Alexandria,sans-serif;direction:rtl}
+  .closing{text-align:right;justify-content:flex-start}
+  .closing .eyebrow{align-self:flex-start}
+  .closing h2,.closing .lead{margin-right:0;margin-left:0}
+  .closing .signature{text-align:center}
+  @media print{.clean-list li{break-inside:avoid}.prompt-box .copy-prompt{display:none}}
+
+</style>
+</head>
+<body>
+  <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+  <div class="tools" aria-label="أدوات الكتيب">
+    <button class="tool" type="button" onclick="window.print()" title="طباعة أو حفظ PDF" aria-label="طباعة أو حفظ PDF">⤓</button>
+    <button class="tool" type="button" onclick="document.getElementById('contents').scrollIntoView()" title="الفهرس" aria-label="الانتقال إلى الفهرس">☷</button>
+  </div>
+
+  <main class="book">
+<section class="page cover" id="cover">
+  <div class="logo" aria-label="Smarter With AI"><b>S/<i>AI</i></b></div>
+  <span class="eyebrow">الأسبوع الثالث · المحاضرة الأولى</span>
+  <h1>من الفكرة لصورة تقدر تستخدمها</h1>
+  <p class="cover-lead">إنشاء الصور والإنفوجرافيك بالذكاء الاصطناعي</p>
+  <div class="meta"><span>Smarter With AI</span><span>تجربة تعليمية عملية</span></div>
+  <span class="brand-mini">Smarter With AI</span><span class="page-no">01</span>
+</section>
+<section class="page chapter-page lecture-page" id="lecture">
+  <span class="eyebrow">المحاضرة</span>
+  <h2>شاهد المحاضرة</h2>
+  <p class="lead">شاهد المحاضرة كاملة، وبعدها استخدم الكتيب عشان ترجع للخطوات والأمثلة والـPrompts وقت ما تحتاج.</p>
+  <div class="video-shell">
+    <iframe src="https://www.youtube.com/embed/vHFSD8AGyUE" title="الأسبوع الثالث: إنشاء الصور والإنفوجرافيك بالذكاء الاصطناعي" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    <a class="print-media-link" href="https://youtu.be/vHFSD8AGyUE?si=_XPor3Z4Y1Kz7T6W" target="_blank" rel="noopener">شاهد المحاضرة على YouTube</a>
+  </div>
+  <div class="resource-actions"><a class="resource-link" href="https://youtu.be/vHFSD8AGyUE?si=_XPor3Z4Y1Kz7T6W" target="_blank" rel="noopener">افتح المحاضرة على YouTube</a></div>
+  <span class="brand-mini">Smarter With AI</span><span class="page-no">02</span>
+</section>
+<section class="page contents-page" id="contents">
+  <span class="eyebrow">خريطة الكتيب</span>
+  <h2>هنتعلم إيه؟</h2>
+  <p class="lead">ست محطات تبدأ بصورة بسيطة، وبعدها تزود التحكم لحد ما تطلع نتيجة تستخدمها فعلًا.</p>
+  <nav class="contents" aria-label="فهرس الكتيب">
+    <a href="#start-with-purpose"><b>1</b>ابدأ بصورة من غير تعقيد</a><a href="#models-and-sites"><b>2</b>افهم النماذج والمواقع</a><a href="#advanced-use"><b>3</b>تحكم أكتر في النتيجة</a><a href="#size"><b>4</b>ظبّط المقاس والعربي والتعديل</a><a href="#real-use-cases"><b>5</b>حوّل الصورة لحاجة تستخدمها</a><a href="#workflow"><b>6</b>نفّذ وطبّق بإيدك</a>
+  </nav>
+  <span class="brand-mini">Smarter With AI</span><span class="page-no">03</span>
+</section>
+<section class="page chapter-page" id="start-with-purpose">
+    <div class="chapter-heading"><span class="chapter-number">الفصل 01</span><span class="eyebrow">ابدأ بصورة من غير تعقيد</span></div>
+    <h2>بوصف بسيط تقدر تبدأ</h2>
+    <div class="story"><p>النماذج حاليًا بقت قوية جدًا. ممكن تفتح ChatGPT أو Gemini وتكتب وصفًا بسيطًا للصورة اللي في دماغك، وتطلع لك صورة أو تصميم احترافي من غير خبرة في Photoshop ومن غير كاميرا فخمة.</p>
+<p>قول له مثلًا: «اعمل لي صورة كرتونية لأطفال بملابس رواد فضاء على كوكب باسم مدرسة الزهور»، وهو هيبدأ معاك. مش مطلوب منك من أول مرة تحفظ مكونات Prompt طويلة أو تستخدم كلمات تقنية كتير.</p>
+<p>لو النتيجة الأولى عجبتك، تمام. ولو عاوز تحكم أكتر أو نفس الجودة تتكرر في مجموعة صور، وقتها تبدأ تزود التفاصيل:</p>
+<ul class="clean-list"><li>الصورة معمولة لمين؟</li><li>هتستخدمها في إيه؟</li><li>إيه أهم عنصر لازم يظهر فيها؟</li><li>عاوزها واقعية ولا مرسومة؟</li><li>هتنشرها فين أو هتطبعها على إيه؟</li></ul>
+<p>لو أنت معلّم مثلًا، ممكن تبدأ بطلب بسيط عن الفضاء. وبعد ما تشوف النتيجة، توضّح إنك عاوز غلافًا لنشاط مدرسي لأطفال عمرهم عشر سنين، يظهر فيه مجموعة أطفال بملابس رواد فضاء، بأسلوب كرتوني بسيط، مع مساحة واضحة لاسم المدرسة وعنوان النشاط.</p>
+<p>كده أنت مش بتوصف شكل حلو وخلاص. أنت بتحدد وظيفة الصورة.</p>
+</div>
+    <span class="brand-mini">Smarter With AI</span><span class="page-no">04</span>
+  </section>
+<section class="page chapter-page" id="three-image-workflows">
+    <span class="eyebrow">ابدأ بصورة من غير تعقيد</span>
+    <h2>عندك ثلاث طرق تتعامل بيهم مع الصور</h2>
+    <div class="story"><p>قبل ما تختار النموذج أو تكتب الـPrompt، حدّد أنت داخل تعمل إيه. في المحاضرة استخدمنا ثلاث طرق أساسية.</p>
+<h3>1. من نص لصورة</h3>
+<p>أنت عندك فكرة، وبتحوّلها لوصف مكتوب، والنموذج يبني الصورة من الصفر.</p>
+<p>دي مناسبة لما تكون الفكرة موجودة في دماغك، لكن مفيش صورة جاهزة تعبّر عنها. ممكن تعمل بيها غلافًا، مشهدًا تعليميًا، إعلانًا، شخصية خيالية، Thumbnail أو Illustration.</p>
+<p>مثال:</p>
+<div class="prompt-box"><header><strong>جرّب الطلب ده</strong><button class="copy-prompt" type="button">نسخ</button></header><p class="prompt-text">أنشئ غلافًا كرتونيًا لنشاط مدرسي بعنوان «كوكب مدرسة الزهور». يظهر في المنتصف خمسة أطفال عمرهم من 9 إلى 11 سنة، يرتدون ملابس رواد فضاء ملوّنة ويقفون على سطح كوكب لطيف، بخلفية فضاء بسيطة وألوان مبهجة. اترك مساحة واضحة أعلى الصورة لكتابة العنوان. المقاس 16:9.</p></div>
+<h3>2. من صورة لصورة</h3>
+<p>هنا أنت مش بتبدأ من مساحة فاضية. بترفع صورة، وبعدها توضّح للنموذج وظيفتها.</p>
+<p>الصورة اللي بترفعها ممكن تكون:</p>
+<ul class="clean-list"><li><strong>Reference للستايل:</strong> عاجبك أسلوب الرسم أو توزيع العناصر أو الألوان.</li><li><strong>عنصر لازم يظهر:</strong> منتج، شخصية، لوجو أو صورة شخصية.</li><li><strong>صورة محتاجة تعديل:</strong> عاوز تغيّر الخلفية، تحذف عنصرًا، تعدّل المقاس أو تضيف كتابة.</li><li><strong>أكثر من مرجع:</strong> صورة للشخصية، وصورة للمنتج، وصورة ثالثة للستايل المطلوب.</li></ul>
+<p>أهم حاجة متفترضش إن النموذج هيفهم وظيفة كل صورة لوحده. قول له بوضوح: «استخدم الصورة الأولى للشخصية، والثانية للمنتج، والثالثة كمرجع للألوان والستايل».</p>
+<h3>3. من صورة لنص</h3>
+<p>دي الحركة العكسية. بدل ما تكتب Prompt عشان يطلع لك صورة، ارفع صورة عاجباك واطلب من النموذج يحللها ويكتب لك وصفًا يساعدك تعمل نتيجة قريبة منها.</p>
+<p>ممكن تقول:</p>
+<div class="prompt-box"><header><strong>جرّب الطلب ده</strong><button class="copy-prompt" type="button">نسخ</button></header><p class="prompt-text">حلّل الصورة كمرجع بصري، واكتب لي وصفًا تفصيليًا لأسلوب الرسم، الألوان، الإضاءة، تكوين العناصر، زاوية الكاميرا والخط المستخدم. بعد التحليل، حوّل الوصف إلى Prompt أقدر أستخدمه لعمل فكرة مختلفة بنفس الروح من غير نسخ العناصر الأصلية.</p></div>
+<p>الهدف هنا مش إنك تنسخ شغل حد. الهدف إنك تفهم إيه اللي عجبك في الصورة وتحوّله لتوجيهات واضحة تقدر تستخدمها في فكرة تخصك.</p>
+</div>
+    <span class="brand-mini">Smarter With AI</span><span class="page-no">05</span>
+  </section>
+<section class="page chapter-page" id="models-and-sites">
+    <div class="chapter-heading"><span class="chapter-number">الفصل 02</span><span class="eyebrow">افهم النماذج والمواقع</span></div>
+    <h2>النموذج ممكن تلاقيه في أكتر من موقع</h2>
+    <div class="story"><p>خلينا نفرّق بين <strong>نموذج الصور</strong> والموقع اللي بتستخدمه منه.</p>
+<p>عندك مثلًا نموذج الصور الخاص بـChatGPT، وعندك نماذج Nano Banana الخاصة بجوجل. نفس النموذج ممكن يكون متوفر داخل الموقع الأساسي، وممكن تلاقيه داخل موقع أو أداة تانية.</p>
+<p>نماذج Nano Banana تقدر تستخدمها من Gemini، وتقدر تستخدمها كمان من Google Flow. وFlow هنا مش نموذج صور مختلف عن Gemini؛ هو مكان تاني من جوجل بيوفر لك نفس عائلة نماذج الصور داخل مساحة مناسبة للمشاريع والصور والفيديوهات.</p>
+<p>ونموذج الصور الخاص بـChatGPT تقدر تستخدمه من ChatGPT، وممكن تلاقي مواقع تانية موفراه للاستخدام. فمتخليش أسماء المواقع تشتتك؛ ركّز أنت بتستخدم أنهي نموذج، وهل النتيجة مناسبة لك ولا لأ.</p>
+<p>كل المواقع اللي شرحناها وجمعناها لك هتلاقيها داخل <strong>تطبيق الدبلومة ← تاب البونص ← بنك الأدوات ← قائمة الصور</strong>.</p>
+<p>ابدأ بالموقع الأسهل لك. اكتب وصفك، شوف النتيجة، وعدّل عليها بالمحادثة. لو عاوز تعمل مشروعًا فيه صور كتير أو تكمل بعد كده للفيديو، ممكن تشتغل من Flow. ولو مرتاح داخل ChatGPT أو Gemini، كمل من نفس المكان عادي.</p>
+<p>الواجهات، الحدود المجانية والكريديت بتتغير مع الوقت، لكن الفكرة الأساسية واحدة: اكتب، جرّب، عدّل، وحمّل النتيجة اللي تناسب استخدامك.</p>
+</div>
+    <span class="brand-mini">Smarter With AI</span><span class="page-no">06</span>
+  </section>
+<section class="page chapter-page" id="advanced-use">
+    <div class="chapter-heading"><span class="chapter-number">الفصل 03</span><span class="eyebrow">تحكم أكتر في النتيجة</span></div>
+    <h2>الاستخدام المتقدم لنتائج أفضل وجودة قابلة للتكرار</h2>
+    <div class="story"><p>الوصف البسيط كفاية عشان تبدأ، والنماذج حاليًا قادرة تطلع منه نتائج ممتازة. الجزء الجاي مش شرط عشان تعمل أول صورة؛ استخدمه لما تكون عاوز نتيجة أدق، أو شخصية ثابتة، أو مجموعة تصميمات تحافظ على نفس الجودة والستايل.</p>
+<p>مش محتاج تحفظ تركيبة طويلة كأنها قانون. كل ما تحتاج تحكمًا أكبر، جاوب على الأسئلة اللي تفرق في نتيجتك.</p>
+<h3>1. إيه نوع النتيجة؟</h3>
+<p>قول من البداية: صورة واقعية، Illustration، Poster، Infographic، غلاف، Thumbnail، Carousel أو تصميم تعليمي.</p>
+<h3>2. مين أو إيه العنصر الأساسي؟</h3>
+<p>صف الشخصية أو المنتج أو الفكرة الأساسية. لو شخصية: السن، الملابس، التعبير والحركة. لو منتج: الشكل، اللون، الخامة والتفاصيل اللي مينفعش تتغير.</p>
+<h3>3. بيعمل إيه وفين؟</h3>
+<p>المشهد مش شخصية واقفة في فراغ. وضّح الحركة والمكان والخلفية والعناصر المهمة حولها.</p>
+<h3>4. إيه الستايل؟</h3>
+<p>واقعي، كرتوني، Clay، Watercolor، 3D، Editorial أو Minimal. ولو الوصف صعب، ارفع Reference وقل بالضبط إيه اللي عجبك فيه.</p>
+<h3>5. الإضاءة والألوان</h3>
+<p>حدد الجو العام: ألوان مبهجة للأطفال، ألوان هادئة ومهنية، إضاءة صباحية، إضاءة سينمائية، أو ألوان البراند.</p>
+<h3>6. المقاس والاستخدام</h3>
+<p>قول الصورة هتروح فين: Story، بوست، YouTube، شاشة عرض، ورقة مطبوعة أو غلاف. لو عارف النسبة اكتبها: 1:1 أو 4:5 أو 9:16 أو 16:9.</p>
+<h3>7. الكتابة داخل التصميم</h3>
+<p>لو عاوز كلامًا داخل الصورة، اكتبه حرفيًا بين علامتي تنصيص، وحدد مكانه وأهميته. ولو المحتوى طويل، الأفضل تثبّت النص الأول ثم تطلب التصميم؛ لأن جودة الصورة مش ضمان إن كل معلومة مكتوبة صحيحة.</p>
+<h3>قالب عملي</h3>
+<div class="prompt-box"><header><strong>جرّب الطلب ده</strong><button class="copy-prompt" type="button">نسخ</button></header><p class="prompt-text">أنشئ [نوع الصورة] مخصصة لـ[الجمهور والاستخدام]. العنصر الأساسي هو [وصف الشخصية أو المنتج]، ويظهر وهو [الحركة] داخل [المكان]. استخدم أسلوب [الستايل] وألوان [الألوان] وإضاءة [الإضاءة]. اجعل العنصر الأساسي هو نقطة التركيز، واترك مساحة [مكان المساحة] لإضافة النص «[النص]». التصميم باللغة العربية ومن اليمين لليسار. المقاس [النسبة]. تجنب [العناصر غير المرغوبة].</p></div>
+<p>مش لازم تستخدم كل خانة في كل مرة. استخدم اللي فعلاً يفرق في الصورة.</p>
+</div>
+    <span class="brand-mini">Smarter With AI</span><span class="page-no">07</span>
+  </section>
+<section class="page chapter-page" id="visual-reference">
+    <span class="eyebrow">تحكم أكتر في النتيجة</span>
+    <h2>الـReference بيختصر وصفًا طويلًا</h2>
+    <div class="story"><p>ساعات تشوف تصميم على Pinterest ويعجبك الخط أو طريقة توزيع العناصر أو شكل الشخصيات. مهما وصفت، ممكن النموذج يطلع بعيد عن اللي في دماغك. هنا الصورة المرجعية بتختصر عليك الطريق.</p>
+<p>لكن لازم تقول: عاوز ياخد منها إيه؟</p>
+<p>لو رفعت صورة Infographic عن الشاي وقلت فقط: «اعمل واحدة عن اللبن»، ممكن النموذج يقلّد عناصر أنت مش محتاجها أو يغير معلومات مهمة. الأفضل تقول:</p>
+<div class="prompt-box"><header><strong>جرّب الطلب ده</strong><button class="copy-prompt" type="button">نسخ</button></header><p class="prompt-text">استخدم الصورة المرفوعة كمرجع لأسلوب الرسم، ألوان الخلفية، شكل العناوين وتوزيع الأقسام فقط. أنشئ Infographic جديدًا عن فوائد اللبن للأطفال عمر 10 سنوات. لا تنسخ النص أو الرسومات الأصلية. رتّب المحتوى من اليمين لليسار، واستخدم عبارات قصيرة وواضحة.</p></div>
+<h3>التغذية البصرية مش نسخ</h3>
+<p>كل ما تشوف تصميمًا يعجبك، اسأل نفسك:</p>
+<ul class="clean-list"><li>هل اللي عجبني الألوان؟</li><li>الخط؟</li><li>الفراغات؟</li><li>شكل الأيقونات؟</li><li>تكوين الصورة؟</li><li>ولا طريقة عرض المعلومة؟</li></ul>
+<p>لما تحدد العنصر، تقدر تستخدمه كمرجع من غير ما تحول شغلك لنسخة من التصميم الأصلي.</p>
+<p>ولو التصميم فيه لوجو، علامة مائية أو هوية لجهة تانية، متطلبش حذفها عشان تستخدم نفس العمل كأنه شغلك. استخدمه كمرجع، واعمل تصميمًا جديدًا بهويتك ومحتواك.</p>
+</div>
+    <span class="brand-mini">Smarter With AI</span><span class="page-no">08</span>
+  </section>
+<section class="page chapter-page" id="size">
+    <div class="chapter-heading"><span class="chapter-number">الفصل 04</span><span class="eyebrow">ظبّط المقاس والعربي والتعديل</span></div>
+    <h2>المقاس قرار من البداية</h2>
+    <div class="story"><p>الصورة المربعة، الـStory، Thumbnail اليوتيوب والبوستر المطبوع مش نفس الحاجة. لو سيبت المقاس للنموذج وبعدين حاولت تقص الصورة، ممكن تقطع العنصر الأساسي أو تخسر المساحة اللي كنت هتكتب فيها.</p>
+<p>استخدم النسبة المناسبة للاستخدام:</p>
+<div class="compare-wrap"><table class="compare"><thead><tr><th>الاستخدام</th><th>نسبة شائعة</th></tr></thead><tbody><tr><td>بوست مربع</td><td>1:1</td></tr><tr><td>بوست رأسي</td><td>4:5</td></tr><tr><td>Story أو Reel Cover</td><td>9:16</td></tr><tr><td>YouTube Thumbnail أو شاشة عرض</td><td>16:9</td></tr></tbody></table></div>
+<p>دي نسب شائعة، مش قوانين ثابتة. لو المنصة أو المطبعة طالبة مقاسًا محددًا، استخدم المقاس المطلوب منها.</p>
+<p>كمان فكر في المساحة قبل التوليد. لو هتضيف عنوانًا ناحية اليمين، اطلب من النموذج يترك يمين الصورة هادئًا وفاضيًا نسبيًا. الفراغ هنا مش عيب؛ ده جزء من التصميم.</p>
+</div>
+    <span class="brand-mini">Smarter With AI</span><span class="page-no">09</span>
+  </section>
+<section class="page chapter-page" id="arabic">
+    <span class="eyebrow">ظبّط المقاس والعربي والتعديل</span>
+    <h2>العربي محتاج مراجعة زيادة</h2>
+    <div class="story"><p>نماذج الصور بقت أفضل في كتابة النصوص، لكن لسه ممكن حرف يتبدل، كلمة تتكرر، أو ترتيب التصميم يطلع من الشمال لليمين.</p>
+<p>لو التصميم عربي:</p>
+<ol class="steps"><li>اكتب النص النهائي بنفسك قبل ما تطلب الصورة.</li><li>اطلب صراحة أن يكون التصميم من اليمين لليسار.</li><li>قلّل كمية الكلام داخل الصورة.</li><li>راجع كل حرف، رقم واسم قبل النشر.</li><li>لو النص أساسي أو طويل، استخدم النموذج لتوليد الخلفية والعناصر، وبعدها أضف الكتابة في أداة تصميم تديك تحكمًا أدق.</li></ol>
+<p>في Infographic تعليمي، متراجعش الإملاء بس. راجع المعلومة نفسها؛ لأن النموذج ممكن يعمل تصميمًا جميلًا جدًا وفيه معلومة ناقصة أو عنوان في المكان الغلط.</p>
+</div>
+    <span class="brand-mini">Smarter With AI</span><span class="page-no">10</span>
+  </section>
+<section class="page chapter-page" id="edit-and-review">
+    <span class="eyebrow">ظبّط المقاس والعربي والتعديل</span>
+    <h2>عدّل النتيجة بدل ما تبدأ من الصفر</h2>
+    <div class="story"><p>الذكاء الاصطناعي مش بس بيعمل لك صورة جديدة. تقدر ترفع صورة موجودة عندك وتطلب منه يعدّلها بالشكل اللي أنت محتاجه.</p>
+<p>ممكن تعلي جودة الصورة ووضوحها، تظبط الإضاءة والألوان، تقلل التشويش، تحذف شخصًا أو عنصرًا مش عاوزه، تغيّر الخلفية، أو تصلّح صورة قديمة فيها خدوش وتفاصيلها مش واضحة. وده مفيد جدًا لو الصورة قديمة أو متصورة بكاميرا مش أفضل حاجة.</p>
+<div class="prompt-box"><header><strong>جرّب الطلب ده</strong><button class="copy-prompt" type="button">نسخ</button></header><p class="prompt-text">حسّن جودة الصورة وارفع وضوحها، ظبّط الإضاءة والألوان بشكل طبيعي، قلّل التشويش، وحافظ على ملامح الأشخاص وتفاصيل الصورة الأصلية من غير مبالغة أو تغيير شكلهم.</p></div>
+<p>الإمكانيات اللي بتتفتح قدامك كتير، ومفتاحها إنك تكتب النتيجة اللي عاوزها بوضوح. الـPrompt ممكن يكون قصيرًا ومباشرًا، وممكن يكون أطول وفيه تفاصيل أكتر. مفيش طول واحد صح لكل الحالات؛ بالتجربة هتعرف الأسلوب اللي يناسبك ويديك نتائج أحسن.</p>
+<p>ابدأ بطلب بسيط، شوف النتيجة، وبعدها زوّد التفاصيل اللي النموذج مفهمهاش. ولو الصورة مهمة، خليه يعمل التعديل في نسخة جديدة عشان تفضل محتفظًا بالأصل.</p>
+<p>أول صورة مش لازم تكون النهائية. تعامل معها كمسودة بصرية.</p>
+<p>لو الصورة قريبة من المطلوب، اطلب تعديلًا واحدًا واضحًا في كل مرة:</p>
+<ul class="clean-list"><li>احذف اللوجو اللي اتولد بالخطأ.</li><li>غيّر الخلفية فقط وخلي الشخصية كما هي.</li><li>وسّع المساحة أعلى الصورة للعنوان.</li><li>حافظ على كل العناصر وغيّر المقاس إلى 4:5.</li><li>صحّح الجملة المكتوبة إلى «كوب كل يوم لصحة ونمو».</li><li>احذف العناصر الصغيرة أسفل التصميم لأنها مشتتة.</li></ul>
+<p>لو الأداة فيها Select أو Sketch، حدّد المنطقة اللي عاوز تغيرها واكتب التعديل. ده بيقلل احتمال إن النموذج يغيّر الصورة كلها وأنت أصلًا كنت عاوز تصلّح تفصيلة صغيرة.</p>
+<h3>امتى تبدأ من جديد؟</h3>
+<p>ابدأ من جديد لو الفكرة الأساسية نفسها غلط: زاوية الكاميرا، تكوين المشهد أو اختيار الستايل. لكن لو المشكلة عنصر زائد أو نص أو لون، التعديل غالبًا أسرع.</p>
+<p>وخلي بالك: كل تعديل ممكن يأثر على تفاصيل تانية. بعد كل نسخة راجع الوجوه، الأيدي، الكتابة، اللوجو، المنتج وأي عنصر لازم يفضل ثابتًا.</p>
+</div>
+    <span class="brand-mini">Smarter With AI</span><span class="page-no">11</span>
+  </section>
+<section class="page chapter-page" id="real-use-cases">
+    <div class="chapter-heading"><span class="chapter-number">الفصل 05</span><span class="eyebrow">حوّل الصورة لحاجة تستخدمها</span></div>
+    <h2>من صورة واحدة لمحتوى كامل</h2>
+    <div class="story"><p>من غير خبرة في Photoshop ومن غير كاميرا فخمة، تقدر تحول فكرة بسيطة لصورة أو تصميم تستخدمه فعلًا. والاستخدامات ملهاش حدود تقريبًا؛ كل ما تبص لشغلك أو دراستك أو حياتك هتلاقي أفكارًا جديدة.</p>
+<h3>للمعلم</h3>
+<p>ممكن تحول مفهوم صعب لرسم بسيط، تعمل غلاف نشاط، بطاقة مراجعة، شخصية مرتبطة بالدرس، Infographic يلخص المحاضرة، شهادات تقدير للطلبة بالستايل اللي يعجبك، أو مجموعة استيكرات تستخدمها في التشجيع والمتابعة.</p>
+<p>مثال: بدل ورقة طويلة عن المجموعة الشمسية، اعمل تصميمًا يوضح ترتيب الكواكب، ومع كل كوكب معلومة واحدة مناسبة لعمر الطلاب.</p>
+<p>وممكن تفكر في قصة مع ابنك، أخوك الصغير أو طلابك، أو قصة تشرح مفهومًا معينًا. تثبّت الشخصيات الأول، تختار الستايل اللي بتحبه، وبعدها تحول القصة لمجموعة صور مترابطة: مشهد أول، ثاني، ثالث، لحد ما يبقى عندك قصة مصورة كاملة.</p>
+<div class="prompt-box"><header><strong>جرّب الطلب ده</strong><button class="copy-prompt" type="button">نسخ</button></header><p class="prompt-text">ساعدني أحول مفهوم دورة المياه في الطبيعة لقصة مصورة من ستة مشاهد لطفل عمره 9 سنوات. اقترح الشخصيات وتسلسل القصة الأول. بعد ما أوافق عليه، اكتب وصف كل مشهد مع الحفاظ على نفس الشخصيات والستايل الكرتوني في كل الصور.</p></div>
+<h3>لصانع المحتوى</h3>
+<p>ممكن تعمل هوية ثابتة لسلسلة منشورات، تصميمًا لمقولة، غلاف فيديو، أو Carousel يشرح فكرة على مجموعة كروت مترابطة.</p>
+<p>لو بتعمل منشورات بشكل مختلف لكل منصة، ابدأ بالمحتوى، وبعدها اعمل نسخة تناسب كل مقاس وطريقة قراءة بدل ما تنشر نفس التصميم في كل مكان.</p>
+<h3>لصاحب مشروع أو منتج</h3>
+<p>ممكن تعمل صورًا للمنتج في أكثر من مشهد، لكن لازم تحافظ على تفاصيل المنتج الحقيقية. جهّز صورًا واضحة من الزوايا المتاحة، وحدد للنموذج ما الذي يجب ألا يتغير: شكل العبوة، اللون، اللوجو، التطريز أو الخامة.</p>
+<p>الصورة الجيدة كمان هي أول خطوة لفيديو جيد. لما يكون عندك صورة شخصية أو منتج واضحة، وReference منظم، تقدر تستخدمهم بعد كده في Storyboard أو مشاهد فيديو مع ثبات أفضل.</p>
+<h3>للاستخدام الشخصي</h3>
+<p>ممكن تعمل تصميمًا لعبارة بتحبها، دعوة، بطاقة، صورة تذكارية أو Illustration لفكرة في دماغك. ممكن كمان ترفع صورتك وتطلب تغيير اللبس أو الستايل، أو تنقل نفسك لمشهد مختلف.</p>
+<p>ولو شفت طقم عجبك وعاوز تعرف شكله عليك، ارفع صورة واضحة ليك وصورة الطقم واطلب من النموذج يلبّسك الطقم مع الحفاظ على ملامحك وشكل الملابس قدر الإمكان. النتيجة هتساعدك تتخيل الشكل، لكنها مش بديلًا مضمونًا عن تجربة المقاس والخامة في الحقيقة.</p>
+<p>ولو بترفع صورتك أو صورة شخص آخر، راعي الخصوصية ومتستخدمش صورة حد في سياق هو ما وافقش عليه.</p>
+</div>
+    <span class="brand-mini">Smarter With AI</span><span class="page-no">12</span>
+  </section>
+<section class="page chapter-page" id="infographic">
+    <span class="eyebrow">حوّل الصورة لحاجة تستخدمها</span>
+    <h2>اعمل Infographic من محتوى صحيح</h2>
+    <div class="story"><p>الـInfographic مش مجرد صورة عليها كلام. هو طريقة تختصر معلومة وتخلي ترتيبها مفهومًا من أول نظرة.</p>
+<p>قبل ما تطلب التصميم:</p>
+<ol class="steps"><li>حدّد العنوان.</li><li>اختار من ثلاث لخمس أفكار أساسية.</li><li>اختصر كل فكرة في سطر أو سطرين.</li><li>راجع المعلومات.</li><li>حدّد الجمهور والمقاس.</li><li>بعد كده اطلب التصميم.</li></ol>
+<p>مثال لملخص المحاضرة دي:</p>
+<ul class="clean-list"><li>ثلاث طرق لإنشاء الصور.</li><li>الأدوات الأساسية.</li><li>مكونات الطلب الواضح.</li><li>استخدام الـReference.</li><li>المقاس والاتجاه.</li><li>التعديل والمراجعة.</li></ul>
+<h3>Prompt جاهز للـInfographic</h3>
+<div class="prompt-box"><header><strong>جرّب الطلب ده</strong><button class="copy-prompt" type="button">نسخ</button></header><p class="prompt-text">صمّم Infographic عربيًا بعنوان «إزاي تعمل صورة احترافية بالذكاء الاصطناعي؟» موجهًا لمبتدئين. قسّم التصميم إلى ستة أقسام قصيرة: طرق إنشاء الصور، اختيار الأداة، وصف العنصر الأساسي، استخدام Reference، اختيار المقاس، ومراجعة النتيجة. استخدم أيقونات بسيطة وألوانًا كحلي وأخضر، ورتّب المحتوى من اليمين لليسار. لا تضف معلومات من عندك، واستخدم النصوص التي أرسلتها فقط. المقاس 4:5.</p></div>
+<p>اطلب من النموذج التصميم، لكن راجع المحتوى النهائي بنفسك.</p>
+</div>
+    <span class="brand-mini">Smarter With AI</span><span class="page-no">13</span>
+  </section>
+<section class="page chapter-page" id="carousel">
+    <span class="eyebrow">حوّل الصورة لحاجة تستخدمها</span>
+    <h2>الـCarousel فكرة واحدة متقسمة صح</h2>
+    <div class="story"><p>الـCarousel مجموعة كروت ورا بعض، لكن مش معنى كده إننا نقسم فقرة طويلة على خمس صور. لازم كل كارت يؤدي دورًا واضحًا.</p>
+<p>مثال Carousel عن إنشاء الصور:</p>
+<ol class="steps"><li><strong>الغلاف:</strong> إزاي تعمل صورة احترافية بالذكاء الاصطناعي؟</li><li><strong>من نص لصورة:</strong> اكتب فكرتك وحدد الجمهور والاستخدام.</li><li><strong>من صورة لصورة:</strong> استخدم Reference للستايل أو عنصر لازم يظهر.</li><li><strong>من صورة لنص:</strong> حلّل التصميم وافهم مكوناته.</li><li><strong>الطلب الواضح:</strong> شخصية، مكان، حركة، ستايل، ألوان ومقاس.</li><li><strong>قبل النشر:</strong> راجع العربي والمعلومة والتفاصيل.</li></ol>
+<p>الأفضل تثبّت محتوى كل كارت الأول، وبعدها تطلب من النموذج يعمل التصميمات كلها بنفس الألوان والخطوط وتوزيع العناصر. لو بدأت بالتصميم قبل المحتوى، غالبًا هتفضل تصلّح الكلام داخل صور كثيرة.</p>
+<h3>Prompt جاهز للـCarousel</h3>
+<div class="prompt-box"><header><strong>جرّب الطلب ده</strong><button class="copy-prompt" type="button">نسخ</button></header><p class="prompt-text">أنشئ Carousel عربيًا من ستة كروت بالمحتوى المرفق. حافظ على نفس الهوية البصرية والشخصية والألوان في كل الكروت. اجعل كل كارت واضحًا بمفرده، مع استمرار بصري بسيط بين الكروت. رتّب النص من اليمين لليسار، ولا تغيّر أو تضف أي معلومة. المقاس 4:5 لكل كارت. اعرض محتوى كل كارت للمراجعة قبل إنشاء الصور.</p></div>
+</div>
+    <span class="brand-mini">Smarter With AI</span><span class="page-no">14</span>
+  </section>
+<section class="page chapter-page" id="workflow">
+    <div class="chapter-heading"><span class="chapter-number">الفصل 06</span><span class="eyebrow">نفّذ وطبّق بإيدك</span></div>
+    <h2>Workflow بسيط لأي صورة</h2>
+    <div class="story"><p>كل مرة تعمل صورة، امشِ على الترتيب ده:</p>
+<ol class="steps"><li><strong>حدّد الهدف:</strong> الصورة لمين وهتستخدمها فين؟</li><li><strong>اجمع المحتوى:</strong> النص والمعلومة والبيانات الصحيحة.</li><li><strong>اختار الطريقة:</strong> نص لصورة، صورة لصورة، أو تحليل صورة لنص.</li><li><strong>جهّز المراجع:</strong> ستايل، شخصية، منتج أو ألوان.</li><li><strong>اكتب الطلب:</strong> ركّز على التفاصيل التي تغيّر النتيجة فعلًا.</li><li><strong>اختار المقاس:</strong> قبل ما تولّد الصورة.</li><li><strong>ولّد أكثر من محاولة:</strong> وقارن بدل ما تتمسك بأول نتيجة.</li><li><strong>عدّل:</strong> أصلح عنصرًا واحدًا واضحًا في كل مرة.</li><li><strong>راجع:</strong> العربي، المعلومة، التفاصيل والحقوق.</li><li><strong>صدّر النسخة النهائية:</strong> بالجودة والمقاس المناسبين لاستخدامك.</li></ol>
+<p>لو النتيجة مش حلوة، متقفزش فورًا لأداة جديدة. اسأل الأول: هل المشكلة في الأداة، ولا في إن الهدف والمرجع والمقاس مش واضحين؟</p>
+</div>
+    <span class="brand-mini">Smarter With AI</span><span class="page-no">15</span>
+  </section>
+<section class="page task-page" id="task">
+    <span class="eyebrow">طبّق بإيدك</span>
+    <h2>تاسك المحاضرة: اعمل صورة تستخدمها فعلًا</h2>
+    <div class="story"><p>المطلوب تعمل صورة واحدة على الأقل لحاجة حقيقية في شغلك، دراستك أو حياتك. ممكن تكون:</p>
+<div class="checklist"><div class="check">تصميمًا تعليميًا لطلابك.</div><div class="check">Infographic يلخص موضوعًا.</div><div class="check">غلاف فيديو أو Thumbnail.</div><div class="check">Carousel قصير.</div><div class="check">تصميمًا لعبارة أو مقولة.</div><div class="check">صورة منتج أو فكرة لمشروعك.</div><div class="check">قصة مصورة قصيرة.</div><div class="check">شهادة تقدير أو مجموعة استيكرات.</div><div class="check">تجربة لبس أو ستايل جديد على صورتك.</div></div>
+<h3>خطوات التنفيذ</h3>
+<ol class="steps"><li>اكتب في جملة واحدة: الصورة معمولة لمين وهتستخدمها فين؟</li><li>اختار Text to Image أو Image to Image.</li><li>لو هتستخدم Reference، وضّح إيه اللي عاوز النموذج ياخده منه.</li><li>اكتب Prompt يشمل العنصر الأساسي، المكان أو الخلفية، الستايل، الألوان والمقاس.</li><li>طلّع أكثر من محاولة واختار الأقرب.</li><li>عدّل النسخة المختارة بدل ما تبدأ من الصفر لو المشكلة بسيطة.</li><li>راجع الكتابة والمعلومة والتفاصيل قبل التسليم.</li></ol>
+<h3>هتسلّم إيه؟</h3>
+<div class="checklist"><div class="check">الصورة النهائية.</div><div class="check">الـPrompt المستخدم.</div><div class="check">الـReference لو استخدمت واحدًا.</div><div class="check">جملة قصيرة تقول فيها: إيه أول تعديل عملته عشان تحسّن النتيجة؟</div></div>
+</div>
+    <span class="brand-mini">Smarter With AI</span><span class="page-no">16</span>
+  </section>
+<section class="page closing" id="summary">
+    <span class="eyebrow">الخلاصة</span>
+    <h2>الخلاصة</h2>
+    <div class="story"><p>النماذج حاليًا بقت قوية جدًا، وبوصف بسيط تقدر تطلع صورة أو تصميم احترافي من غير خبرة في Photoshop أو كاميرا فخمة. ولو احتجت تحكمًا أكبر وجودة تقدر تكررها، زوّد التفاصيل واستخدم Reference مناسبًا وراجع النتيجة وعدّلها.</p>
+<p>ابدأ بصورة واحدة محتاجها فعلًا. لما تتعلم تعمل صورة حلوة وتحافظ على تفاصيلها، هتكون بنيت أساس مهم للإنفوجرافيك، الـCarousel، وتصميمات المحتوى، وبعدها الفيديوهات اللي هنشتغل عليها قدام.</p>
+<p>مستني أشوف إبداعاتكم، وخليكم دايمًا Smarter With AI.</p>
+<p class="signature">خليك دايمًا Smarter With AI</p></div>
+    <span class="brand-mini">Smarter With AI</span><span class="page-no">17</span>
+  </section>
+<section class="page chapter-page" id="sources">
+    <span class="eyebrow">مصادر موثوقة</span>
+    <h2>مصادر التحقق</h2>
+    <div class="story"><ul class="clean-list"><li><a href="https://support.google.com/gemini/answer/14286560" target="_blank" rel="noopener">إنشاء الصور وتعديلها داخل Gemini</a></li><li><a href="https://support.google.com/flow/answer/16729550" target="_blank" rel="noopener">إنشاء الصور وتعديلها داخل Google Flow</a></li><li><a href="https://help.openai.com/en/articles/9055440-image-generation-in-chatgpt" target="_blank" rel="noopener">إنشاء الصور وتعديلها داخل ChatGPT</a></li></ul>
+</div>
+    <span class="brand-mini">Smarter With AI</span><span class="page-no">18</span>
+  </section>
+</main>
+
+  <script>
+    const bar = document.getElementById('progress-bar');
+    const updateProgress = () => {
+      const root = document.documentElement;
+      const distance = root.scrollHeight - root.clientHeight;
+      bar.style.width = (distance > 0 ? (root.scrollTop / distance) * 100 : 0) + '%';
+    };
+    addEventListener('scroll', updateProgress, { passive:true });
+    updateProgress();
+
+    const copyText = async (text) => {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      const copied = document.execCommand('copy');
+      area.remove();
+      if (!copied) throw new Error('copy_failed');
+    };
+
+    document.querySelectorAll('.copy-prompt').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const text = button.closest('.prompt-box').querySelector('.prompt-text').innerText.trim();
+        const old = button.textContent;
+        try {
+          await copyText(text);
+          button.textContent = 'تم النسخ';
+          button.classList.add('copied');
+        } catch {
+          button.textContent = 'انسخ يدويًا';
+        }
+        button.setAttribute('aria-live', 'polite');
+        setTimeout(() => { button.textContent = old; button.classList.remove('copied'); }, 1600);
+      });
+    });
+  </script>
+</body>
+</html>
